@@ -19,12 +19,23 @@
         <div class="navigation">
             <nav>
                 <ul>
-                    <li><a href="index.html">Aleena Jolly</a></li>
-                    <li><a href="#About">About</a></li>
-                    <li><a href="index.html">Projects</a></li>
-                    <li><a href="index.html">Hobbies</a></li>
-                    <li><a href="index.html">Contact</a></li>
-                    <li><a href="" class="cta-button"><span class="material-symbols-outlined">download</span>
+                    <li class="logo"><a href="index.html">Aleena Jolly</a></li>
+
+                    <!-- MENU: normal links on laptop/tablet, three dots on phone -->
+                    <li class="menu">
+                        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+                            aria-controls="menu-links">
+                            <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+                        </button>
+                        <ul class="menu-links" id="menu-links">
+                            <li><a href="#About">About</a></li>
+                            <li><a href="index.html">Projects</a></li>
+                            <li><a href="index.html">Hobbies</a></li>
+                            <li><a href="index.html">Contact</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="cta"><a href="" class="cta-button"><span class="material-symbols-outlined">download</span>
                             Download
                             CV</a></li>
                 </ul>
@@ -57,7 +68,7 @@
                         <div class="items">
                             <a href="" class="items-button"><span class="material-symbols-outlined"
                                     style="font-size: 30px;">school</span></a>
-                            <p class="items-container"> MSc Computer <br> Science & Engineering <span
+                            <p class="items-container"> MSc Computer <br> Science & Engineering <br><span
                                     class="highlight">DTU</span></p>
                         </div>
                     </li>
@@ -127,6 +138,33 @@
         <a href=""> LinkedIn</a>
         <a href="mailto:aleenajolly010@gmail.com"> Contact</a>
     </footer>
+
+    <!-- THREE-DOT MENU: opens and closes the menu on phones -->
+    <script>
+        const menu = document.querySelector('.menu');
+        const menuButton = document.querySelector('.menu-button');
+
+        function setMenu(open) {
+            menu.classList.toggle('open', open);
+            menuButton.setAttribute('aria-expanded', open);
+        }
+
+        // Tap the dots: open or close
+        menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+
+        // Tap a link, or anywhere outside the menu: close
+        document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target) || event.target.closest('.menu-links a')) setMenu(false);
+        });
+
+        // Press Escape: close
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menu.classList.contains('open')) {
+                setMenu(false);
+                menuButton.focus();
+            }
+        });
+    </script>
 </body>
 
 </html>
