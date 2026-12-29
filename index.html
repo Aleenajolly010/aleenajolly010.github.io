@@ -13,34 +13,34 @@
 </head>
 
 <body>
+    <!-- NAVIGATION: stays at the top while you scroll -->
+    <div class="navigation">
+        <nav>
+            <ul>
+                <li class="logo"><a href="index.html">Aleena Jolly</a></li>
+
+                <!-- MENU: normal links on laptop/tablet, three lines on phone -->
+                <li class="menu">
+                    <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+                        aria-controls="menu-links">
+                        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                    </button>
+                    <ul class="menu-links" id="menu-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="index.html">Hobbies</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </li>
+
+                <li class="cta"><a href="" class="cta-button"><span class="material-symbols-outlined">download</span>
+                        Download
+                        CV</a></li>
+            </ul>
+        </nav>
+    </div>
+
     <header>
-        <!-- NAVIGATION -->
-        <div class="navigation">
-            <nav>
-                <ul>
-                    <li class="logo"><a href="index.html">Aleena Jolly</a></li>
-
-                    <!-- MENU: normal links on laptop/tablet, three dots on phone -->
-                    <li class="menu">
-                        <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false"
-                            aria-controls="menu-links">
-                            <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
-                        </button>
-                        <ul class="menu-links" id="menu-links">
-                            <li><a href="#About">About</a></li>
-                            <li><a href="index.html">Projects</a></li>
-                            <li><a href="index.html">Hobbies</a></li>
-                            <li><a href="index.html">Contact</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="cta"><a href="" class="cta-button"><span class="material-symbols-outlined">download</span>
-                            Download
-                            CV</a></li>
-                </ul>
-            </nav>
-        </div>
-
         <!-- FRONT PAGE -->
         <div class="front-page">
             <div class="flex-container">
@@ -104,7 +104,7 @@
     </header>
 
 
-    <section>
+    <section id="about">
         <div class="flex-container">
             <div class="text-container">
                 <h2>
@@ -133,27 +133,32 @@
         </div>
     </section>
 
-    <footer>
+    <footer id="contact">
         <a href=""> LinkedIn</a>
         <a href="mailto:aleenajolly010@gmail.com"> Contact</a>
     </footer>
 
-    <!-- THREE-DOT MENU: opens and closes the menu on phones -->
+    <!-- THREE-LINE MENU: opens and closes the menu on phones -->
     <script>
         const menu = document.querySelector('.menu');
         const menuButton = document.querySelector('.menu-button');
+        const menuIcon = menuButton.querySelector('span');
 
         function setMenu(open) {
             menu.classList.toggle('open', open);
             menuButton.setAttribute('aria-expanded', open);
+            menuIcon.textContent = open ? 'close' : 'menu'; // three lines or X
         }
 
-        // Tap the dots: open or close
+        // Tap the three lines: open or close
         menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 
-        // Tap a link, or anywhere outside the menu: close
+        // Tap a link, or the dark area outside the panel: close
         document.addEventListener('click', (event) => {
-            if (!menu.contains(event.target) || event.target.closest('.menu-links a')) setMenu(false);
+            const onButton = menuButton.contains(event.target);
+            const onPanel = event.target.closest('.menu-links');
+            const onLink = event.target.closest('.menu-links a');
+            if (onLink || (!onButton && !onPanel)) setMenu(false);
         });
 
         // Press Escape: close

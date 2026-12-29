@@ -15,7 +15,7 @@ html {
 }
 
 header {
-    height: 100dvh;
+    height: calc(100dvh - 81px); /* full screen minus the menu bar */
     width:100%;
 }
 
@@ -70,11 +70,22 @@ p {
     font-weight: 550;
 }
 
+/* Menu bar: stays at the top while the page scrolls behind it */
+.navigation {
+    position: sticky;
+    top: -0.75em;
+    z-index: 10;
+    margin: 0 -8px 1em;
+    padding: 1.5em 8px 1em;
+    background-color: var(--base-color);
+}
+
 nav {
-    margin: 2em 5em 2em 5em;
+    margin: 0 5em;
 }
 
 nav ul {
+    margin: 0;
     display: flex;
     align-items: center;
     list-style: none;
@@ -98,7 +109,7 @@ nav .menu-links {
     padding: 0;
 }
 
-/* The three dots are hidden except on phones */
+/* The three lines are hidden except on phones */
 .menu-button {
     display: none;
 }
@@ -173,6 +184,11 @@ nav a:hover {
 }
 
 
+/* Leaves room for the menu bar when a menu link jumps to a section */
+section {
+    scroll-margin-top: 6em;
+}
+
 /* PROJECTS: photo grid, one large photo and four small ones */
 .grid-container {
     margin: 3em 0;
@@ -237,8 +253,14 @@ header {
 }
 
 /* Smaller side margins, and let the menu wrap onto new rows */
+.navigation {
+    top: 0;
+    margin-bottom: 0;
+    padding: 0.5em 8px 1em;
+}
+
 nav {
-    margin: 1em;
+    margin: 0 1em;
 }
 
 nav ul {
@@ -275,9 +297,14 @@ img {
 }
 
 @media(max-width: 700px){
-/* Top bar in one row: name, Download CV, three dots */
+/* Top bar in one row: name, Download CV, three lines */
+.navigation {
+    margin-bottom: 0.5em;
+    padding: 0.5em 8px;
+}
+
 nav {
-    margin: 0.5em;
+    margin: 0 0.5em;
 }
 
 nav ul {
@@ -289,54 +316,107 @@ nav ul {
     white-space: nowrap;
 }
 
+.cta {
+    display: flex;
+}
+
 .cta-button {
-    padding: 0.5em 0.75em;
+    box-sizing: border-box;
+    height: 38px;
+    padding: 0 0.75em;
+    border-radius: 0.6rem;
     font-size: 0.85rem;
     white-space: nowrap;
 }
 
-/* The three dots, at the far right */
+/* The three lines: same height and corners as Download CV */
 .menu {
     order: 1;
     position: relative;
+    z-index: 10;
 }
 
 .menu-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    position: relative;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border: none;
-    border-radius: 50%;
-    background: none;
+    border-radius: 0.6rem;
+    background-color: var(--base-color);
     color: var(--primary-color);
     cursor: pointer;
 }
 
-/* The menu is hidden until the dots are tapped */
+/* When the panel is open: a white X directly on the red */
+.menu.open .menu-button {
+    background-color: transparent;
+    color: white;
+}
+
+/* Side panel: waits off-screen on the right until the menu is opened */
 nav .menu-links {
-    display: none;
-    position: absolute;
-    top: 100%;
+    display: block;
+    position: fixed;
+    top: 0;
     right: 0;
-    z-index: 10;
-    min-width: 180px;
-    padding: 0.5em 0;
-    background-color: var(--base-color);
-    border: 1px solid var(--color-1);
-    border-radius: .7em;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    bottom: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    width: min(75vw, 300px);
+    padding: 5em 1.75em 2em;
+    overflow-y: auto;
+    background-color: var(--primary-color);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 250ms ease, visibility 250ms;
 }
 
 .menu.open .menu-links {
-    display: block;
+    visibility: visible;
+    transform: none;
 }
 
 .menu-links a {
     display: block;
-    padding: 0.75em 1.25em;
+    padding: 0.75em 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    font-family: Merriweather, Georgia, serif;
+    font-size: 1.35rem;
+    color: white;
+}
+
+/* Darkens the page behind the panel */
+.menu::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 250ms ease, visibility 250ms;
+}
+
+.menu.open::before {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* The page doesn't scroll while the panel is open */
+body:has(.menu.open) {
+    overflow: hidden;
+}
+
+/* No sliding for people who turn off animations on their phone */
+@media(prefers-reduced-motion: reduce){
+.menu-links,
+.menu::before {
+    transition: none !important;
+}
 }
 
 /* Headings scale with the screen width */
