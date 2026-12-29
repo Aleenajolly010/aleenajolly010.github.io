@@ -6,10 +6,7 @@
     --base-color: #ffffff;
     --text-color: #000000;
     --primary-color: #8b2612;
-    --secondary-color: #ffffff;
     --color-1: #ffc3b3a2;
-    --color-2: #bea0a0;
-    --color-3: #ffffff;
 }
 
 html {
@@ -94,7 +91,6 @@ nav a {
     font-family: Merriweather, Poppins;
     font-weight: bold;
     font-size: larger;
-    color: var(--primary-color);
 }
 
 /* The menu links sit in their own list, so remove its default indent */
@@ -176,6 +172,45 @@ nav a:hover {
     border-radius: 50%;
 }
 
+
+/* PROJECTS: photo grid, one large photo and four small ones */
+.grid-container {
+    margin: 3em 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+        "img-1 img-1 img-2 img-3"
+        "img-1 img-1 img-4 img-5";
+    gap: 1em;
+}
+
+.grid-container img {
+    height: 100%;
+    width: 100%;
+    border-radius: .5em;
+    transition: 100ms ease;
+}
+
+.grid-container img:hover {
+    scale: 1.03;
+}
+
+/* FOOTER */
+footer {
+    padding-bottom: 1.5em;
+    text-align: center;
+}
+
+footer a {
+    margin: 0 1em;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
 
 /* ===== TABLET + PHONE LAYOUT: START ===== */
 /* Smaller laptops: 4 points no longer fit in one row, so show 2 + 2 */
@@ -330,6 +365,16 @@ h1 {
 /* Keep the icon circles round */
 .items-button {
     flex-shrink: 0;
+}
+
+/* Project photos in a single column */
+.grid-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-container img:hover {
+    scale: none;
 }
 }
 /* ===== TABLET + PHONE LAYOUT: END ===== */
