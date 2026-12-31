@@ -1,0 +1,479 @@
+/* HOBBIES PAGE ONLY. The menu, fonts and footer basics come from style.css */
+
+:root {
+    --dark: #17110c;
+    --wood: #4a2c18;
+    --cream: #eadfcd;
+    --side: 128px; /* lines the text up with your name in the menu */
+}
+
+body {
+    margin: 0;
+    background-color: var(--dark);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.handwritten {
+    font-family: "Oooh Baby", cursive;
+    font-size: 1.5em;
+    line-height: 1.1;
+}
+
+/* MENU BAR: dark on this page */
+.navigation {
+    --base-color: #17110c;
+    --text-color: #eadfcd;
+    margin: 0;
+    border-bottom: 1px solid rgba(234, 223, 205, 0.15);
+}
+
+.menu-button {
+    color: var(--cream);
+}
+
+.menu-links a[aria-current="page"] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.5em;
+}
+
+/* ROOMS: text on the left, bookcase or wall on the right */
+.room {
+    display: grid;
+    grid-template-columns: minmax(270px, 1fr) minmax(0, 2.6fr);
+    gap: 4em;
+    align-items: center;
+    padding: 4em 5em 4em var(--side);
+}
+
+.room-text h2 {
+    margin: 0.2em 0 0.4em;
+    font-family: Merriweather, Georgia, serif;
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.15;
+}
+
+.room-text p {
+    max-width: 24em;
+    line-height: 1.7;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.label::before {
+    content: "";
+    width: 1.5em;
+    border-top: 1px solid;
+}
+
+.note {
+    display: flex;
+    gap: 1em;
+    margin: 1.75em 0;
+}
+
+.room-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25em;
+    padding: 0.9em 1.5em;
+    border: 1px solid rgba(234, 223, 205, 0.35);
+    background-color: #2b2019;
+    color: var(--cream);
+    font: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+}
+
+.room-button:hover {
+    background-color: var(--primary-color);
+}
+
+/* THE LIBRARY */
+.library {
+    color: var(--cream);
+    background: radial-gradient(circle at 15% 85%, #3d2814 0%, transparent 45%), var(--dark);
+}
+
+/* The arched wooden bookcase */
+.bookcase {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    justify-self: center;
+    padding: 70px 20px 0;
+    overflow: hidden;
+    border: 18px solid var(--wood);
+    border-bottom-width: 10px;
+    border-radius: 50% 50% 0 0 / 190px 190px 0 0;
+    background: repeating-linear-gradient(90deg, #22130a 0 78px, #1a0e07 78px 80px);
+    box-shadow: 0 0 0 3px #24140a, inset 0 0 60px #000, 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* One shelf: the border is the wooden board */
+.shelf {
+    display: flex;
+    justify-content: space-between;
+    gap: 2.5%;
+    margin: 0 -20px;
+    padding: 26px 34px 0;
+    border-bottom: 14px solid #5c381f;
+}
+
+/* The curved top is narrow, so the first shelf starts further in */
+.shelf:first-child {
+    padding-inline: 60px;
+    box-shadow: 0 -10px 0 #5c381f; /* the board above it */
+}
+
+.book {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: 104px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: transform 200ms ease;
+}
+
+/* The small light above each book */
+.book::before {
+    content: "";
+    position: absolute;
+    inset: -26px -20% 40%;
+    background: radial-gradient(ellipse at top, rgba(255, 196, 110, 0.65), rgba(255, 170, 80, 0.18) 45%, transparent 70%);
+    pointer-events: none;
+}
+
+.book:hover {
+    transform: translateY(-8px);
+}
+
+/* Book covers. Sizes in cqw follow the width of the cover, so they fit at any size */
+.cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    container-type: inline-size;
+    border-radius: 2px 4px 4px 2px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 7%, rgba(255, 255, 255, 0.12) 9%, transparent 14%), linear-gradient(transparent 55%, rgba(0, 0, 0, 0.3)), var(--cover);
+    box-shadow: 3px 2px 0 #cdbd9d, 7px 6px 12px rgba(0, 0, 0, 0.7);
+    color: var(--ink);
+    font-family: Merriweather, Georgia, serif;
+    text-align: center;
+}
+
+.cover-title {
+    padding: 10cqw 7cqw 0;
+    font-size: 13.5cqw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cover-title.long {
+    font-size: 11.5cqw;
+}
+
+.cover-author {
+    padding: 0 5cqw 7cqw;
+    font-family: Poppins, sans-serif;
+    font-size: 7.5cqw;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+/* The little picture on each cover */
+.cover-art {
+    box-sizing: border-box;
+    width: 26cqw;
+    height: 26cqw;
+}
+
+.sun .cover-art {
+    border: 1.5cqw solid;
+    border-radius: 50%;
+    background: radial-gradient(currentColor 30%, transparent 33%);
+}
+
+.moon .cover-art {
+    border-radius: 50%;
+    box-shadow: inset -7cqw -3cqw 0 currentColor;
+}
+
+.peaks .cover-art {
+    width: 70cqw;
+    background-color: currentColor;
+    clip-path: polygon(0 100%, 25% 35%, 40% 65%, 62% 0, 100% 100%);
+}
+
+.lines .cover-art {
+    width: 40cqw;
+    height: 9cqw;
+    border-block: 1.5cqw solid;
+}
+
+.eye .cover-art {
+    border: 2cqw solid;
+    border-radius: 100% 0;
+    transform: scaleY(0.6) rotate(45deg);
+    width: 36cqw;
+    height: 36cqw;
+    background: radial-gradient(currentColor 28%, transparent 31%);
+}
+
+/* THE GALLERY */
+.gallery {
+    color: #2b2019;
+    background: radial-gradient(ellipse at 60% 0, #d8c3a0, transparent 65%), linear-gradient(#b09a7d, #8d7860);
+}
+
+.wall {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    grid-template-areas:
+        "st st st st st st st po po po po po co co co co co co co la la la la la"
+        "cf cf cf cf cf mo mo mo mo mo mo mo mo mo fl fl fl fl fl la la la la la"
+        "cf cf cf cf cf mo mo mo mo mo mo mo mo mo fl fl fl fl fl si si si si si";
+    gap: 1.5em;
+    align-items: center;
+}
+
+.street { grid-area: st; }
+.portrait { grid-area: po; }
+.coast { grid-area: co; }
+.lamp { grid-area: la; }
+.coffee { grid-area: cf; }
+.mountains { grid-area: mo; }
+.flowers { grid-area: fl; }
+
+/* A frame: dark wood, cream border, then the drawing */
+.frame {
+    position: relative;
+    padding: 7%;
+    border: 6px solid #241b15;
+    background-color: #f0e6d2;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.frame:hover {
+    transform: scale(1.03);
+    border-color: var(--primary-color);
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--shape);
+    object-fit: cover;
+}
+
+.sign {
+    grid-area: si;
+    justify-self: center;
+    margin: 0;
+    padding: 1em 1.25em;
+    background-color: #241b15;
+    color: var(--cream);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.sign .handwritten {
+    display: block;
+    margin-top: 0.3em;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Bright outline for people who use the keyboard */
+.book:focus-visible,
+.frame:focus-visible,
+.room-button:focus-visible,
+.viewer button:focus-visible {
+    outline: 3px solid #f0b660;
+    outline-offset: 3px;
+}
+
+/* POP-UP */
+.viewer {
+    box-sizing: border-box;
+    width: min(680px, 92vw);
+    max-height: 90dvh;
+    padding: 2.5em;
+    overflow: auto;
+    border: none;
+    border-radius: 0.7em;
+    background-color: #f5ecdc;
+    color: #2b2019;
+}
+
+.viewer::backdrop {
+    background-color: rgba(10, 6, 3, 0.8);
+}
+
+.viewer h2 {
+    margin: 0 0 0.2em;
+    font-family: Merriweather, Georgia, serif;
+}
+
+.viewer-book[open] {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5em 2em;
+    align-items: center;
+}
+
+.viewer-drawing {
+    width: min(860px, 92vw);
+    text-align: center;
+}
+
+.viewer-drawing img {
+    max-width: 100%;
+    max-height: 58dvh;
+    margin-bottom: 1em;
+}
+
+.viewer-arrows {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25em;
+}
+
+.viewer button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+.viewer .viewer-close {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    background-color: transparent;
+    color: inherit;
+}
+
+/* FOOTER */
+footer {
+    padding: 2em 0;
+}
+
+footer a {
+    color: var(--cream);
+}
+
+/* SMALLER LAPTOPS AND TABLETS: text above, bookcase or wall below */
+@media(max-width: 1250px){
+.room {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5em;
+    padding: 3em 5em;
+}
+}
+
+@media(max-width: 1024px){
+.room {
+    padding: 3em 24px;
+}
+}
+
+/* PHONES */
+@media(max-width: 700px){
+.room {
+    padding: 2.5em 16px;
+}
+
+/* Swipe each shelf sideways */
+.bookcase {
+    padding-top: 50px;
+    border-width: 10px;
+    border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+}
+
+.shelf,
+.shelf:first-child {
+    justify-content: flex-start;
+    gap: 16px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.book {
+    flex: 0 0 88px;
+}
+
+/* Two frames per row */
+.wall {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "st po"
+        "co la"
+        "cf fl"
+        "mo mo"
+        "si si";
+    gap: 1em;
+}
+
+.viewer {
+    padding: 2.5em 1.25em 1.25em;
+}
+
+.viewer-book[open] {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+}
+
+.viewer-book .viewer-picture {
+    width: 140px;
+}
+}
+
+/* No movement for people who turn off animations */
+@media(prefers-reduced-motion: reduce){
+.book,
+.frame,
+.room-button {
+    transition: none;
+}
+}

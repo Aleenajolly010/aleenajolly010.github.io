@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobbies | Aleena Jolly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hobbies.css">
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+</head>
+
+<body>
+    <!-- NAVIGATION: stays at the top while you scroll -->
+    <div class="navigation">
+        <nav>
+            <ul>
+                <li class="logo"><a href="index.html">Aleena Jolly</a></li>
+
+                <!-- MENU: normal links on laptop/tablet, three lines on phone -->
+                <li class="menu">
+                    <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false"
+                        aria-controls="menu-links">
+                        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                    </button>
+                    <ul class="menu-links" id="menu-links">
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="hobbies.html" aria-current="page">Hobbies</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </li>
+
+                <li class="cta"><a href="" class="cta-button"><span class="material-symbols-outlined">download</span>
+                        Download
+                        CV</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <h1 class="visually-hidden">Hobbies</h1>
+
+        <!-- READING: the bookcase is filled from the "books" list further down -->
+        <section class="room library" id="reading">
+            <div class="room-text">
+                <p class="label">Reading</p>
+                <h2>The Library</h2>
+                <p>Each book is a new world, a new perspective and a conversation that stays with me.</p>
+                <p class="note">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                    <span>Books I've read <br><span class="handwritten">and loved.</span></span>
+                </p>
+                <button class="room-button" type="button" id="open-books">Explore the shelves
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+            </div>
+            <div class="bookcase" id="bookcase"></div>
+        </section>
+
+        <!-- DRAWING: the wall is filled from the "drawings" list further down -->
+        <section class="room gallery" id="drawing">
+            <div class="room-text">
+                <p class="label">Drawing</p>
+                <h2>The Gallery</h2>
+                <p>A space where thoughts take shape, in lines, shades and imagination.</p>
+                <p class="note">
+                    <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                    <span>Moments from <br><span class="handwritten">my sketchbook.</span></span>
+                </p>
+                <button class="room-button" type="button" id="open-drawings">View gallery
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+            </div>
+            <div class="wall" id="wall">
+                <p class="sign">Created <span class="handwritten">one line <br>at a time.</span></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- POP-UP: shows one book or one drawing -->
+    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+        <button class="viewer-close" type="button" aria-label="Close"><span class="material-symbols-outlined"
+                aria-hidden="true">close</span></button>
+        <div class="viewer-picture" id="viewer-picture"></div>
+        <div class="viewer-text">
+            <h2 id="viewer-title"></h2>
+            <p id="viewer-subtitle"></p>
+            <p id="viewer-note"></p>
+        </div>
+        <div class="viewer-arrows">
+            <button type="button" id="viewer-previous" aria-label="Previous"><span class="material-symbols-outlined"
+                    aria-hidden="true">arrow_back</span></button>
+            <span id="viewer-count"></span>
+            <button type="button" id="viewer-next" aria-label="Next"><span class="material-symbols-outlined"
+                    aria-hidden="true">arrow_forward</span></button>
+        </div>
+    </dialog>
+
+    <footer id="contact">
+        <a href=""> LinkedIn</a>
+        <a href="mailto:aleenajolly010@gmail.com"> Contact</a>
+    </footer>
+
+    <!-- THREE-LINE MENU: opens and closes the menu on phones -->
+    <script>
+        const menu = document.querySelector('.menu');
+        const menuButton = document.querySelector('.menu-button');
+        const menuIcon = menuButton.querySelector('span');
+
+        function setMenu(open) {
+            menu.classList.toggle('open', open);
+            menuButton.setAttribute('aria-expanded', open);
+            menuIcon.textContent = open ? 'close' : 'menu'; // three lines or X
+        }
+
+        // Tap the three lines: open or close
+        menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+
+        // Tap a link, or the dark area outside the panel: close
+        document.addEventListener('click', (event) => {
+            const onButton = menuButton.contains(event.target);
+            const onPanel = event.target.closest('.menu-links');
+            const onLink = event.target.closest('.menu-links a');
+            if (onLink || (!onButton && !onPanel)) setMenu(false);
+        });
+
+        // Press Escape: close
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menu.classList.contains('open')) {
+                setMenu(false);
+                menuButton.focus();
+            }
+        });
+    </script>
+
+    <!-- BOOKS AND DRAWINGS -->
+    <script>
+        /* ===== EDIT YOUR BOOKS HERE (these are samples) =====
+           One line per book. "color" is the cover, "ink" is the text on it.
+           design can be: 'sun', 'moon', 'peaks', 'lines' or 'eye'.
+           Write what you thought of the book in "thoughts". */
+        const books = [
+            { title: "The Hobbit", author: 'J.R.R. Tolkien', color: '#1d2a25', ink: '#e6d3a3', design: 'peaks', thoughts: '' },
+            { title: "The Song of Achilles", author: 'Madeline Miller', color: '#17474a', ink: '#e8c77a', design: 'sun', thoughts: '' },
+            { title: "The Seven Husbands of Evelyn Hugo", author: 'Taylor Jenkins Reid', color: '#16402f', ink: '#f0d9a8', design: 'lines', thoughts: '' },
+            { title: "The Kite Runner", author: 'Khaled Hosseini', color: '#5a3a5e', ink: '#f4c98f', design: 'peaks', thoughts: '' },
+            { title: "Looking for Alaska", author: 'John Green', color: '#1c2544', ink: '#dfe3f0', design: 'moon', thoughts: '' },
+            { title: "The Alchemist", author: 'Paulo Coelho', color: '#a8401f', ink: '#f8d9a0', design: 'sun', thoughts: '' },
+            { title: "Atomic Habits", author: 'James Clear', color: '#e6d2a4', ink: '#8a5a1c', design: 'lines', thoughts: '' },
+            { title: "Where the Crawdads Sing", author: 'Delia Owens', color: '#7a3a22', ink: '#f3cf9b', design: 'sun', thoughts: '' },
+            { title: "The Night Circus", author: 'Erin Morgenstern', color: '#15151a', ink: '#e9e4da', design: 'moon', thoughts: '' },
+            { title: "Daisy Jones & The Six", author: 'Taylor Jenkins Reid', color: '#c7a57a', ink: '#3b1d14', design: 'lines', thoughts: '' },
+            { title: "The Silent Patient", author: 'Alex Michaelides', color: '#e4d8c3', ink: '#8b2612', design: 'lines', thoughts: '' },
+            { title: "Things We Never Got Over", author: 'Lucy Score', color: '#7fb0c4', ink: '#1d2f3b', design: 'sun', thoughts: '' },
+            { title: "The Fault in Our Stars", author: 'John Green', color: '#1f6fa3', ink: '#ffffff', design: 'moon', thoughts: '' },
+            { title: "Educated", author: 'Tara Westover', color: '#ecd9b0', ink: '#7a2a1a', design: 'peaks', thoughts: '' },
+            { title: "Sapiens", author: 'Yuval Noah Harari', color: '#eadfc8', ink: '#9a2f1c', design: 'sun', thoughts: '' },
+            { title: "The Power of Now", author: 'Eckhart Tolle', color: '#54795a', ink: '#f2ecd2', design: 'sun', thoughts: '' },
+            { title: "Becoming", author: 'Michelle Obama', color: '#6f97a3', ink: '#ffffff', design: 'lines', thoughts: '' },
+            { title: "The Book Thief", author: 'Markus Zusak', color: '#241d1b', ink: '#e3c08c', design: 'moon', thoughts: '' },
+            { title: "The Four Winds", author: 'Kristin Hannah', color: '#2a2f2a', ink: '#e8cf8d', design: 'peaks', thoughts: '' },
+            { title: "1984", author: 'George Orwell', color: '#1b0e0d', ink: '#d8402b', design: 'eye', thoughts: '' },
+            { title: "Pride and Prejudice", author: 'Jane Austen', color: '#a08a6c', ink: '#2a1d14', design: 'lines', thoughts: '' }
+        ];
+
+        /* ===== EDIT YOUR DRAWINGS HERE (these are samples) =====
+           Put your picture in images/hobbies/ and change "file" to match.
+           "place" is its spot on the wall. "shape" is width divided by height. */
+        const drawings = [
+            { file: 'images/hobbies/street.svg', title: 'Old street', description: 'A quiet street lined with tall old houses', place: 'street', shape: 1.333 },
+            { file: 'images/hobbies/portrait.svg', title: 'Low bun', description: 'A woman with her hair in a bun, seen from behind', place: 'portrait', shape: 0.750 },
+            { file: 'images/hobbies/coast.svg', title: 'The coast', description: 'Cliffs and rocks beside the sea', place: 'coast', shape: 1.333 },
+            { file: 'images/hobbies/lamp.svg', title: 'Lamplight', description: 'A street lamp in a park with trees', place: 'lamp', shape: 0.667 },
+            { file: 'images/hobbies/coffee.svg', title: 'Morning coffee', description: 'A steaming cup of coffee on a saucer', place: 'coffee', shape: 1.000 },
+            { file: 'images/hobbies/mountains.svg', title: 'Mountain view', description: 'Mountains with pine trees in front', place: 'mountains', shape: 1.613 },
+            { file: 'images/hobbies/flowers.svg', title: 'Daisies', description: 'A bunch of five daisies', place: 'flowers', shape: 0.750 }
+        ];
+
+        const booksPerShelf = 7;
+
+        // Small helper: makes an element with a class and some text
+        function make(tag, className, text) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (text) element.textContent = text;
+            return element;
+        }
+
+        // Makes one book cover
+        function makeCover(book) {
+            const cover = make('span', 'cover ' + book.design);
+            cover.style.setProperty('--cover', book.color);
+            cover.style.setProperty('--ink', book.ink);
+            const title = make('span', 'cover-title', book.title);
+            if (book.title.length > 20) title.classList.add('long');
+            cover.append(title, make('span', 'cover-art'), make('span', 'cover-author', book.author));
+            return cover;
+        }
+
+        // Puts the books on the shelves
+        const bookcase = document.getElementById('bookcase');
+        for (let start = 0; start < books.length; start += booksPerShelf) {
+            const shelf = make('div', 'shelf');
+            books.slice(start, start + booksPerShelf).forEach((book, i) => {
+                const button = make('button', 'book');
+                button.type = 'button';
+                button.setAttribute('aria-label', book.title + ' by ' + book.author);
+                button.append(makeCover(book));
+                button.addEventListener('click', () => openViewer('book', start + i));
+                shelf.append(button);
+            });
+            bookcase.append(shelf);
+        }
+
+        // Hangs the drawings on the wall
+        const wall = document.getElementById('wall');
+        const sign = wall.querySelector('.sign');
+        drawings.forEach((drawing, i) => {
+            const frame = make('button', 'frame ' + drawing.place);
+            frame.type = 'button';
+            frame.style.setProperty('--shape', drawing.shape);
+            const image = make('img');
+            image.src = drawing.file;
+            image.alt = drawing.title + ': ' + drawing.description;
+            frame.append(image);
+            frame.addEventListener('click', () => openViewer('drawing', i));
+            wall.insertBefore(frame, sign);
+        });
+
+        // The pop-up
+        const viewer = document.getElementById('viewer');
+        const viewerPicture = document.getElementById('viewer-picture');
+        let kind = 'book';
+        let current = 0;
+
+        function showItem(index) {
+            const list = kind === 'book' ? books : drawings;
+            current = (index + list.length) % list.length; // after the last one, start again
+            const item = list[current];
+            viewer.className = 'viewer viewer-' + kind;
+
+            if (kind === 'book') {
+                viewerPicture.replaceChildren(makeCover(item));
+            } else {
+                const image = make('img');
+                image.src = item.file;
+                image.alt = item.description;
+                viewerPicture.replaceChildren(image);
+            }
+
+            document.getElementById('viewer-title').textContent = item.title;
+            document.getElementById('viewer-subtitle').textContent = kind === 'book' ? 'by ' + item.author : item.description;
+            document.getElementById('viewer-note').textContent =
+                kind === 'book' ? (item.thoughts || 'My thoughts on this book are coming soon.') : '';
+            document.getElementById('viewer-count').textContent = (current + 1) + ' / ' + list.length;
+        }
+
+        function openViewer(newKind, index) {
+            kind = newKind;
+            showItem(index);
+            viewer.showModal();
+        }
+
+        document.getElementById('open-books').addEventListener('click', () => openViewer('book', 0));
+        document.getElementById('open-drawings').addEventListener('click', () => openViewer('drawing', 0));
+        document.getElementById('viewer-previous').addEventListener('click', () => showItem(current - 1));
+        document.getElementById('viewer-next').addEventListener('click', () => showItem(current + 1));
+        viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+
+        // Click the dark area around the pop-up: close
+        viewer.addEventListener('click', (event) => {
+            if (event.target !== viewer) return;
+            const box = viewer.getBoundingClientRect();
+            const inside = event.clientX >= box.left && event.clientX <= box.right &&
+                event.clientY >= box.top && event.clientY <= box.bottom;
+            if (!inside) viewer.close();
+        });
+
+        // Left and right arrow keys (Escape already closes the pop-up)
+        viewer.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') showItem(current - 1);
+            if (event.key === 'ArrowRight') showItem(current + 1);
+        });
+    </script>
+</body>
+
+</html>
